@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentBridge — Job Portal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a26;
+            --border: #2a2a3e;
+            --accent: #6c63ff;
+            --accent2: #ff6584;
+            --gold: #f4c542;
+            --text: #e8e8f0;
+            --muted: #7878a0;
+            --success: #4caf7d;
+            --error: #ff5555;
+            --card-hover: #1e1e2e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 48px;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+        }
+
+        .btn-nav {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 9px 22px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-nav:hover {
+            background: #5a52e0;
+            transform: translateY(-1px);
+        }
+
+        /* ── PAGES ── */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(108, 99, 255, 0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 70%, rgba(255, 101, 132, 0.12) 0%, transparent 60%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: linear-gradient(rgba(108, 99, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 99, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(108, 99, 255, 0.15);
+            border: 1px solid rgba(108, 99, 255, 0.4);
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent2);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(108, 99, 255, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(108, 99, 255, 0.07);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-num span {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 4px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* ── SECTION WRAPPER ── */
+        .section {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .section h2 em {
+            font-style: italic;
+            color: var(--accent2);
+        }
+
+        /* ── SEARCH BAR ── */
+        .search-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-field {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .search-field label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        .search-field input:focus,
+        .search-field select:focus {
+            border-color: var(--accent);
+        }
+
+        .search-field select option {
+            background: var(--surface2);
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+            align-self: flex-end;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.35);
+        }
+
+        /* ── FILTERS ── */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .filter-chip {
+            padding: 7px 18px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .filter-chip:hover,
+        .filter-chip.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        /* ── JOB CARDS ── */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .job-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.25s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .job-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(108, 99, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .job-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .job-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .company-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            flex-shrink: 0;
+        }
+
+        .job-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-remote {
+            background: rgba(76, 175, 125, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(76, 175, 125, 0.3);
+        }
+
+        .badge-full {
+            background: rgba(108, 99, 255, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+
+        .badge-part {
+            background: rgba(244, 197, 66, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(244, 197, 66, 0.3);
+        }
+
+        .badge-contract {
+            background: rgba(255, 101, 132, 0.15);
+            color: var(--accent2);
+            border: 1px solid rgba(255, 101, 132, 0.3);
+        }
+
+        .badge-urgent {
+            background: rgba(255, 85, 85, 0.15);
+            color: var(--error);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+        }
+
+        .job-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .job-company {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .job-meta span {
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .job-meta span svg {
+            opacity: 0.7;
+        }
+
+        .job-salary {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .job-salary small {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .job-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .job-date {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .btn-apply-sm {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-apply-sm:hover {
+            background: #5a52e0;
+        }
+
+        /* ── JOB DETAIL ── */
+        #page-detail {
+            padding-top: 100px;
+        }
+
+        .detail-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 48px;
+        }
+
+        .detail-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin-bottom: 36px;
+            border: none;
+            background: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .detail-back:hover {
+            color: var(--accent);
+        }
+
+        .detail-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-header::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.12) 0%, transparent 70%);
+        }
+
+        .detail-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .detail-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .detail-info .company {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .detail-meta span {
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-salary {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-big {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-big:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(108, 99, 255, 0.45);
+        }
+
+        .btn-save {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-save:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(244, 197, 66, 0.07);
+        }
+
+        .detail-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 20px;
+        }
+
+        .detail-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .detail-section p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 0.92rem;
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-section ul li {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 0.92rem;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .detail-section ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            padding: 7px 16px;
+            border-radius: 8px;
+            background: rgba(108, 99, 255, 0.12);
+            border: 1px solid rgba(108, 99, 255, 0.25);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* ── APPLICATION FORM ── */
+        #page-apply {
+            padding-top: 100px;
+        }
+
+        .apply-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 60px 48px;
+        }
+
+        .apply-header {
+            margin-bottom: 48px;
+        }
+
+        .apply-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .apply-header p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            margin-bottom: 48px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 16px;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), #8b5cf6);
+            transition: width 0.5s ease;
+        }
+
+        .step-dot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--muted);
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .dot.done {
+            border-color: var(--success);
+            background: var(--success);
+            color: #fff;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 13px 16px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            background: var(--surface2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--surface);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .upload-zone p {
+            color: var(--muted);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .upload-zone span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .upload-zone input[type=file] {
+            display: none;
+        }
+
+        .file-chosen {
+            color: var(--success);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-prev {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-prev:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 12px 36px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.25);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(108, 99, 255, 0.4);
+        }
+
+        /* ── REVIEW ── */
+        .review-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .review-card h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .review-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .review-row:last-child {
+            border-bottom: none;
+        }
+
+        .review-key {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .review-val {
+            font-size: 0.85rem;
+            color: var(--text);
+            font-weight: 500;
+            text-align: right;
+            max-width: 55%;
+            word-break: break-all;
+        }
+
+        /* ── SUCCESS ── */
+        .success-page {
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 32px;
+            background: rgba(76, 175, 125, 0.15);
+            border: 2px solid var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.4);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-page h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .success-page p {
+            color: var(--muted);
+            max-width: 420px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+
+        /* ── COMPANIES ── */
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .company-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .company-card:hover {
+            border-color: rgba(108, 99, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .company-card-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+        }
+
+        .company-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .company-card p {
+            font-size: 0.83rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .company-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .company-meta span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .company-meta strong {
+            color: var(--text);
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 999;
+            background: var(--surface2);
+            border: 1px solid var(--success);
+            color: var(--text);
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav {
+                padding: 14px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .detail-wrap,
+            .apply-wrap {
+                padding: 40px 20px;
+            }
+
+            .detail-header {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 28px;
+            }
+
+            .search-wrap {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo" onclick="goPage('home')">TalentBridge</div>
+        <div class="nav-links">
+            <a onclick="goPage('home')" id="nav-home" class="active">Home</a>
+            <a onclick="goPage('jobs')" id="nav-jobs">Browse Jobs</a>
+            <a onclick="goPage('companies')" id="nav-companies">Companies</a>
+            <a onclick="goPage('apply')" id="nav-apply">Post Resume</a>
+        </div>
+        <button class="btn-nav" onclick="goPage('jobs')">Find Jobs →</button>
+    </nav>
+
+    <!-- ─── HOME PAGE ─── -->
+    <div id="page-home" class="page active">
+        <section id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-grid"></div>
+            <div class="hero-content">
+                <div class="hero-tag">🚀 #1 Job Platform in India</div>
+                <h1>Find Your <em>Dream</em><br />Career Today</h1>
+                <p>Connect with top employers across India and the world. Browse thousands of curated job listings and
+                    get hired faster.</p>
+                <div class="hero-btns">
+                    <button class="btn-primary" onclick="goPage('jobs')">Browse All Jobs</button>
+                    <button class="btn-outline" onclick="goPage('companies')">View Companies</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-num">24<span>K+</span></div>
+                        <div class="stat-label">Active Jobs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">8<span>K+</span></div>
+                        <div class="stat-label">Companies</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">1.2<span>M</span></div>
+                        <div class="stat-label">Job Seekers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">95<span>%</span></div>
+                        <div class="stat-label">Placement Rate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <div style="max-width:1200px;margin:0 auto;padding:80px 48px 40px">
+            <div class="section-header">
+                <div class="section-tag">Explore by Category</div>
+                <h2>Popular <em>Sectors</em></h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px">
+                <!-- category cards -->
+                <div onclick="filterCategory('Technology')"
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s"
+                    onmouseover="this.style.borderColor='rgba(108,99,255,0.5)';this.style.transform='translateY(-3px)'"
+                    onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:10px">💻</div>
+                    <div style="font-weight:600;margin-bottom:4px">Technology</div>
+                    <div style="font-size:0.78rem;color:var(--muted)">4,280 Jobs</div>
+                </div>
+                <div onclick="filterCategory('Finance')"
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s"
+                    onmouseover="this.style.borderColor='rgba(244,197,66,0.5)';this.style.transform='translateY(-3px)'"
+                    onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:10px">💹</div>
+                    <div style="font-weight:600;margin-bottom:4px">Finance</div>
+                    <div style="font-size:0.78rem;color:var(--muted)">2,140 Jobs</div>
+                </div>
+                <div onclick="filterCategory('Healthcare')"
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s"
+                    onmouseover="this.style.borderColor='rgba(76,175,125,0.5)';this.style.transform='translateY(-3px)'"
+                    onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:10px">🏥</div>
+                    <div style="font-weight:600;margin-bottom:4px">Healthcare</div>
+                    <div style="font-size:0.78rem;color:var(--muted)">1,870 Jobs</div>
+                </div>
+                <div onclick="filterCategory('Marketing')"
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s"
+                    onmouseover="this.style.borderColor='rgba(255,101,132,0.5)';this.style.transform='translateY(-3px)'"
+                    onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:10px">📊</div>
+                    <div style="font-weight:600;margin-bottom:4px">Marketing</div>
+                    <div style="font-size:0.78rem;color:var(--muted)">1,520 Jobs</div>
+                </div>
+                <div onclick="filterCategory('Design')"
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s"
+                    onmouseover="this.style.borderColor='rgba(108,99,255,0.5)';this.style.transform='translateY(-3px)'"
+                    onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:10px">🎨</div>
+                    <div style="font-weight:600;margin-bottom:4px">Design</div>
+                    <div style="font-size:0.78rem;color:var(--muted)">980 Jobs</div>
+                </div>
+                <div onclick="filterCategory('Education')"
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s"
+                    onmouseover="this.style.borderColor='rgba(244,197,66,0.5)';this.style.transform='translateY(-3px)'"
+                    onmouseout="this.style.borderColor='var(--border)';this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:10px">📚</div>
+                    <div style="font-weight:600;margin-bottom:4px">Education</div>
+                    <div style="font-size:0.78rem;color:var(--muted)">760 Jobs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── JOBS PAGE ─── -->
+    <div id="page-jobs" class="page" style="padding-top:100px">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-tag">Opportunities</div>
+                <h2>Browse <em>Open Roles</em></h2>
+            </div>
+            <div class="search-wrap">
+                <div class="search-field" style="flex:2">
+                    <label>Job Title / Keywords</label>
+                    <input type="text" id="search-query" placeholder="e.g. Software Engineer, Designer..." />
+                </div>
+                <div class="search-field">
+                    <label>Location</label>
+                    <input type="text" id="search-loc" placeholder="City, State or Remote" />
+                </div>
+                <div class="search-field">
+                    <label>Category</label>
+                    <select id="search-cat">
+                        <option value="">All Categories</option>
+                        <option>Technology</option>
+                        <option>Finance</option>
+                        <option>Healthcare</option>
+                        <option>Marketing</option>
+                        <option>Design</option>
+                        <option>Education</option>
+                    </select>
+                </div>
+                <button class="btn-search" onclick="filterJobs()">Search Jobs</button>
+            </div>
+            <div class="filters" id="type-filters">
+                <button class="filter-chip active" onclick="setFilter(this,'')">All Types</button>
+                <button class="filter-chip" onclick="setFilter(this,'Full-Time')">Full-Time</button>
+                <button class="filter-chip" onclick="setFilter(this,'Part-Time')">Part-Time</button>
+                <button class="filter-chip" onclick="setFilter(this,'Remote')">Remote</button>
+                <button class="filter-chip" onclick="setFilter(this,'Contract')">Contract</button>
+            </div>
+            <div id="jobs-count" style="font-size:0.85rem;color:var(--muted);margin-bottom:24px"></div>
+            <div class="jobs-grid" id="jobs-grid"></div>
+        </div>
+    </div>
+
+    <!-- ─── JOB DETAIL PAGE ─── -->
+    <div id="page-detail" class="page">
+        <div class="detail-wrap">
+            <button class="detail-back" onclick="goPage('jobs')">
+                ← Back to Jobs
+            </button>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <!-- ─── APPLY PAGE ─── -->
+    <div id="page-apply" class="page">
+        <div class="apply-wrap">
+            <div class="apply-header">
+                <h1>Apply for Position</h1>
+                <p id="apply-subtitle">Complete the form below to submit your application.</p>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-bar">
+                <div class="progress-steps">
+                    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                    <div class="step-dot">
+                        <div class="dot active" id="dot-1">1</div>
+                        <span class="step-label">Personal</span>
+                    </div>
+                    <div class="step-dot">
+                        <div class="dot" id="dot-2">2</div>
+                        <span class="step-label">Experience</span>
+                    </div>
+                    <div class="step-dot">
+                        <div class="dot" id="dot-3">3</div>
+                        <span class="step-label">Documents</span>
+                    </div>
+                    <div class="step-dot">
+                        <div class="dot" id="dot-4">4</div>
+                        <span class="step-label">Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="form-step active" id="step-1">
+                <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:28px;color:var(--text)">
+                    Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="f-fname" placeholder="Rahul" />
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="f-lname" placeholder="Sharma" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="f-email" placeholder="rahul@example.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="f-phone" placeholder="+91 98765 43210" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="f-city" placeholder="Patna, Bihar" />
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn Profile</label>
+                        <input type="url" id="f-linkedin" placeholder="linkedin.com/in/username" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Portfolio / Website</label>
+                    <input type="url" id="f-portfolio" placeholder="https://yourwebsite.com" />
+                </div>
+                <div class="form-nav">
+                    <span></span>
+                    <button class="btn-next" onclick="nextStep(2)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="form-step" id="step-2">
+                <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:28px;color:var(--text)">
+                    Experience & Skills</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Current / Last Position</label>
+                        <input type="text" id="f-position" placeholder="Frontend Developer" />
+                    </div>
+                    <div class="form-group">
+                        <label>Years of Experience *</label>
+                        <select id="f-exp">
+                            <option value="">Select experience</option>
+                            <option>Fresher (0-1 years)</option>
+                            <option>Junior (1-3 years)</option>
+                            <option>Mid-Level (3-5 years)</option>
+                            <option>Senior (5-8 years)</option>
+                            <option>Lead / Manager (8+ years)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Highest Education</label>
+                        <select id="f-edu">
+                            <option value="">Select education</option>
+                            <option>High School / 12th</option>
+                            <option>Diploma</option>
+                            <option>Bachelor's Degree</option>
+                            <option>Master's Degree</option>
+                            <option>PhD / Doctorate</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Salary (₹/month)</label>
+                        <input type="text" id="f-salary" placeholder="e.g. 80,000" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Key Skills (comma separated) *</label>
+                    <input type="text" id="f-skills" placeholder="React, Node.js, Python, SQL, Leadership..." />
+                </div>
+                <div class="form-group">
+                    <label>Cover Letter / Why should we hire you?</label>
+                    <textarea id="f-cover"
+                        placeholder="Tell us about your experience, motivation, and why you're the perfect fit for this role..."></textarea>
+                </div>
+                <div class="form-nav">
+                    <button class="btn-prev" onclick="nextStep(1)">← Back</button>
+                    <button class="btn-next" onclick="nextStep(3)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="form-step" id="step-3">
+                <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:28px;color:var(--text)">
+                    Upload Documents</h3>
+                <div class="form-group">
+                    <label>Resume / CV *</label>
+                    <div class="upload-zone" onclick="document.getElementById('upload-resume').click()">
+                        <div class="upload-icon">📄</div>
+                        <p>Click to upload your resume<br /><span>PDF, DOC, DOCX</span> — Max 5MB</p>
+                        <p class="file-chosen" id="resume-name">✓ File selected</p>
+                        <input type="file" id="upload-resume" accept=".pdf,.doc,.docx"
+                            onchange="showFile(this,'resume-name')" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Profile Photo <span
+                            style="color:var(--muted);font-size:0.78rem;text-transform:none;letter-spacing:0">(optional)</span></label>
+                    <div class="upload-zone" onclick="document.getElementById('upload-photo').click()">
+                        <div class="upload-icon">🖼️</div>
+                        <p>Click to upload your photo<br /><span>JPG, PNG</span> — Max 2MB</p>
+                        <p class="file-chosen" id="photo-name">✓ Photo selected</p>
+                        <input type="file" id="upload-photo" accept=".jpg,.jpeg,.png"
+                            onchange="showFile(this,'photo-name')" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea id="f-notes" placeholder="Any additional information you'd like to share..."
+                        style="min-height:90px"></textarea>
+                </div>
+                <div class="form-nav">
+                    <button class="btn-prev" onclick="nextStep(2)">← Back</button>
+                    <button class="btn-next" onclick="nextStep(4)">Review Application →</button>
+                </div>
+            </div>
+
+            <!-- Step 4 — Review -->
+            <div class="form-step" id="step-4">
+                <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:28px;color:var(--text)">
+                    Review & Submit</h3>
+                <div id="review-content"></div>
+                <div
+                    style="background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.25);border-radius:12px;padding:20px;margin-bottom:24px">
+                    <label
+                        style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:0.88rem;color:var(--muted);line-height:1.6">
+                        <input type="checkbox" id="f-agree" style="margin-top:3px;accent-color:var(--accent)" />
+                        I confirm that all information provided is accurate and I agree to the terms of service and
+                        privacy policy.
+                    </label>
+                </div>
+                <div class="form-nav">
+                    <button class="btn-prev" onclick="nextStep(3)">← Back</button>
+                    <button class="btn-next" onclick="submitApplication()"
+                        style="background:linear-gradient(135deg,var(--success),#38a169)">Submit Application ✓</button>
+                </div>
+            </div>
+
+            <!-- Success -->
+            <div id="apply-success" style="display:none">
+                <div class="success-page">
+                    <div class="success-icon">✓</div>
+                    <h2>Application Submitted!</h2>
+                    <p>Your application has been successfully submitted. The hiring team will review it and get back to
+                        you within 5–7 business days.</p>
+                    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+                        <button class="btn-primary" onclick="goPage('jobs')">Browse More Jobs</button>
+                        <button class="btn-outline" onclick="resetApply()">Apply for Another</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── COMPANIES PAGE ─── -->
+    <div id="page-companies" class="page" style="padding-top:100px">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-tag">Top Employers</div>
+                <h2>Featured <em>Companies</em></h2>
+            </div>
+            <div class="companies-grid" id="companies-grid"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span>✓</span> <span id="toast-msg">Saved!</span>
+    </div>
+
+    <script>
+        // ─── DATA ───
+        const JOBS = [
+            { id: 1, title: 'Senior Frontend Developer', company: 'TechNova India', logo: 'T', logoGrad: '#6c63ff,#8b5cf6', location: 'Bengaluru, KA', type: 'Full-Time', category: 'Technology', salary: '₹1.2L–1.8L/mo', tags: ['React', 'TypeScript', 'GraphQL'], desc: 'Lead the development of scalable web applications for our fintech platform serving 2M+ users. Work closely with product and design teams.', req: ['5+ years React experience', 'TypeScript proficiency', 'GraphQL/REST APIs', 'Team leadership experience'], posted: '2 days ago', urgent: false },
+            { id: 2, title: 'Product Manager', company: 'Flipkart', logo: 'F', logoGrad: '#ff6584,#ff8e53', location: 'Bengaluru, KA', type: 'Full-Time', category: 'Technology', salary: '₹1.5L–2.2L/mo', tags: ['Product Strategy', 'Agile', 'Analytics'], desc: 'Own the roadmap for Flipkart\'s seller platform. Drive product strategy, work with engineering and analytics teams.', req: ['4+ years PM experience', 'E-commerce domain knowledge', 'Data-driven mindset', 'MBA preferred'], posted: '1 day ago', urgent: true },
+            { id: 3, title: 'UI/UX Designer', company: 'Swiggy', logo: 'S', logoGrad: '#f4c542,#ff6584', location: 'Remote', type: 'Remote', category: 'Design', salary: '₹80K–1.1L/mo', tags: ['Figma', 'Design Systems', 'User Research'], desc: 'Design delightful experiences for Swiggy\'s consumer apps. Create and maintain our design system.', req: ['3+ years UX experience', 'Figma mastery', 'Portfolio of shipped products', 'User research skills'], posted: '3 days ago', urgent: false },
+            { id: 4, title: 'Data Scientist', company: 'Razorpay', logo: 'R', logoGrad: '#4caf7d,#38a169', location: 'Pune, MH', type: 'Full-Time', category: 'Technology', salary: '₹1.0L–1.6L/mo', tags: ['Python', 'ML', 'SQL', 'Spark'], desc: 'Build ML models for fraud detection and risk assessment in our payments infrastructure.', req: ['3+ years data science', 'Python & ML frameworks', 'Payments domain a plus', 'Published research welcome'], posted: '5 days ago', urgent: false },
+            { id: 5, title: 'Financial Analyst', company: 'HDFC Bank', logo: 'H', logoGrad: '#f4c542,#e67e22', location: 'Mumbai, MH', type: 'Full-Time', category: 'Finance', salary: '₹70K–1.0L/mo', tags: ['Excel', 'Financial Modeling', 'CFA'], desc: 'Conduct financial analysis and modeling for corporate banking clients. Prepare detailed credit risk reports.', req: ['CA/MBA Finance', 'CFA level 2+ preferred', 'Excel & modeling skills', '2+ years banking experience'], posted: '1 week ago', urgent: false },
+            { id: 6, title: 'Content Marketing Lead', company: 'Zomato', logo: 'Z', logoGrad: '#ff6584,#e91e63', location: 'Gurugram, HR', type: 'Full-Time', category: 'Marketing', salary: '₹80K–1.2L/mo', tags: ['Content Strategy', 'SEO', 'Social Media'], desc: 'Lead content strategy for Zomato\'s brand marketing team. Own editorial calendar and creator partnerships.', req: ['5+ years content marketing', 'Strong writing skills', 'SEO expertise', 'Team management'], posted: '4 days ago', urgent: true },
+            { id: 7, title: 'React Native Developer', company: 'CRED', logo: 'C', logoGrad: '#6c63ff,#4c63ff', location: 'Bengaluru, KA', type: 'Full-Time', category: 'Technology', salary: '₹90K–1.4L/mo', tags: ['React Native', 'JavaScript', 'iOS', 'Android'], desc: 'Build CRED\'s flagship mobile app experiences. Work on high-performance native modules and animations.', req: ['3+ years React Native', 'Native iOS/Android experience', 'Performance optimization', 'Published apps'], posted: '6 days ago', urgent: false },
+            { id: 8, title: 'DevOps Engineer', company: 'Infosys', logo: 'I', logoGrad: '#4caf7d,#6c63ff', location: 'Hyderabad, TS', type: 'Contract', category: 'Technology', salary: '₹85K–1.2L/mo', tags: ['AWS', 'Kubernetes', 'CI/CD', 'Terraform'], desc: 'Design and maintain cloud infrastructure for large-scale enterprise clients. Implement DevOps best practices.', req: ['AWS/GCP certified', 'Kubernetes experience', 'CI/CD pipelines', '4+ years DevOps'], posted: '2 days ago', urgent: false },
+            { id: 9, title: 'Clinical Research Coordinator', company: 'Apollo Hospitals', logo: 'A', logoGrad: '#4caf7d,#38a169', location: 'Chennai, TN', type: 'Part-Time', category: 'Healthcare', salary: '₹45K–65K/mo', tags: ['Clinical Trials', 'GCP', 'Research'], desc: 'Coordinate clinical trials and patient data management for oncology research department.', req: ['MBBS or Life Sciences degree', 'GCP certification', 'Clinical trials experience', 'Attention to detail'], posted: '3 days ago', urgent: false },
+            { id: 10, title: 'Full Stack Engineer', company: 'Meesho', logo: 'M', logoGrad: '#ff6584,#6c63ff', location: 'Remote', type: 'Remote', category: 'Technology', salary: '₹1.0L–1.5L/mo', tags: ['Node.js', 'React', 'PostgreSQL', 'Redis'], desc: 'Build and scale features for Meesho\'s social commerce platform used by 150M+ users.', req: ['4+ years full stack', 'Node.js & React', 'Database design', 'Scalability experience'], posted: 'Today', urgent: true },
+            { id: 11, title: 'Machine Learning Engineer', company: 'Google India', logo: 'G', logoGrad: '#4caf7d,#6c63ff', location: 'Hyderabad, TS', type: 'Full-Time', category: 'Technology', salary: '₹2.0L–3.5L/mo', tags: ['TensorFlow', 'Python', 'MLOps', 'LLMs'], desc: 'Work on cutting-edge ML systems for Google Search and Assistant products in India.', req: ['MS/PhD in ML or CS', 'TensorFlow/PyTorch', 'Publications preferred', 'Strong math fundamentals'], posted: '1 day ago', urgent: false },
+            { id: 12, title: 'HR Business Partner', company: 'Tata Consultancy', logo: 'T', logoGrad: '#f4c542,#e67e22', location: 'Mumbai, MH', type: 'Full-Time', category: 'Education', salary: '₹65K–90K/mo', tags: ['HR Strategy', 'Talent Management', 'HRBP'], desc: 'Partner with business leaders to drive talent strategy, employee engagement, and organizational design.', req: ['MBA HR or equivalent', '5+ years HRBP experience', 'Change management', 'SHRM certification preferred'], posted: '1 week ago', urgent: false },
+        ];
+
+        const COMPANIES = [
+            { name: 'TechNova India', logo: 'T', grad: '#6c63ff,#8b5cf6', desc: 'Building next-gen fintech solutions for Bharat.', industry: 'Fintech', size: '500–2000', jobs: 18 },
+            { name: 'Flipkart', logo: 'F', grad: '#ff6584,#ff8e53', desc: 'India\'s homegrown e-commerce champion.', industry: 'E-Commerce', size: '10,000+', jobs: 45 },
+            { name: 'Swiggy', logo: 'S', grad: '#f4c542,#ff6584', desc: 'Delivering happiness to every doorstep.', industry: 'Food Tech', size: '5,000–10,000', jobs: 31 },
+            { name: 'Razorpay', logo: 'R', grad: '#4caf7d,#38a169', desc: 'Powering India\'s digital payment revolution.', industry: 'Fintech', size: '2,000–5,000', jobs: 22 },
+            { name: 'CRED', logo: 'C', grad: '#6c63ff,#4c63ff', desc: 'Where trust meets premium financial services.', industry: 'Fintech', size: '1,000–5,000', jobs: 14 },
+            { name: 'Google India', logo: 'G', grad: '#4caf7d,#6c63ff', desc: 'Organising the world\'s information for India.', industry: 'Technology', size: '10,000+', jobs: 37 },
+            { name: 'Zomato', logo: 'Z', grad: '#ff6584,#e91e63', desc: 'Food delivery, quick commerce and more.', industry: 'Food Tech', size: '5,000–10,000', jobs: 28 },
+            { name: 'Apollo Hospitals', logo: 'A', grad: '#4caf7d,#38a169', desc: 'Transforming healthcare across South Asia.', industry: 'Healthcare', size: '10,000+', jobs: 19 },
+        ];
+
+        // ─── STATE ───
+        let currentFilter = '';
+        let currentCategoryFilter = '';
+        let currentJob = null;
+        let currentStep = 1;
+
+        // ─── NAVIGATION ───
+        function goPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const navEl = document.getElementById('nav-' + page);
+            if (navEl) navEl.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (page === 'companies') renderCompanies();
+            if (page === 'jobs') renderJobs();
+        }
+
+        function filterCategory(cat) {
+            currentCategoryFilter = cat;
+            document.getElementById('search-cat').value = cat;
+            goPage('jobs');
+            filterJobs();
+        }
+
+        // ─── JOBS ───
+        function renderJobs(list) {
+            const jobs = list || JOBS;
+            const grid = document.getElementById('jobs-grid');
+            document.getElementById('jobs-count').textContent = jobs.length + ' positions found';
+            grid.innerHTML = jobs.map(j => `
+    <div class="job-card" onclick="showDetail(${j.id})">
+      <div class="job-card-top">
+        <div class="company-logo" style="background:linear-gradient(135deg,${j.logoGrad})">${j.logo}</div>
+        <div class="job-badges">
+          <span class="badge badge-${j.type === 'Remote' ? 'remote' : j.type === 'Full-Time' ? 'full' : j.type === 'Part-Time' ? 'part' : 'contract'}">${j.type}</span>
+          ${j.urgent ? '<span class="badge badge-urgent">Urgent</span>' : ''}
+        </div>
+      </div>
+      <div class="job-title">${j.title}</div>
+      <div class="job-company">${j.company}</div>
+      <div class="job-meta">
+        <span><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>${j.location}</span>
+        <span><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${j.posted}</span>
+      </div>
+      <div class="skill-tags" style="margin-bottom:16px">${j.tags.map(t => `<span class="skill-tag">${t}</span>`).join('')}</div>
+      <div class="job-card-footer">
+        <div class="job-salary">${j.salary} <small>/month</small></div>
+        <button class="btn-apply-sm" onclick="event.stopPropagation();applyNow(${j.id})">Apply Now</button>
+      </div>
+    </div>
+  `).join('');
+        }
+
+        function filterJobs() {
+            const query = document.getElementById('search-query').value.toLowerCase();
+            const loc = document.getElementById('search-loc').value.toLowerCase();
+            const cat = document.getElementById('search-cat').value;
+            let filtered = JOBS;
+            if (query) filtered = filtered.filter(j => j.title.toLowerCase().includes(query) || j.company.toLowerCase().includes(query) || j.tags.some(t => t.toLowerCase().includes(query)));
+            if (loc) filtered = filtered.filter(j => j.location.toLowerCase().includes(loc));
+            if (cat) filtered = filtered.filter(j => j.category === cat);
+            if (currentFilter) filtered = filtered.filter(j => j.type === currentFilter);
+            renderJobs(filtered);
+        }
+
+        function setFilter(el, type) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            filterJobs();
+        }
+
+        renderJobs();
+
+        // ─── DETAIL ───
+        function showDetail(id) {
+            currentJob = JOBS.find(j => j.id === id);
+            const j = currentJob;
+            document.getElementById('detail-content').innerHTML = `
+    <div class="detail-header">
+      <div class="detail-logo" style="background:linear-gradient(135deg,${j.logoGrad})">${j.logo}</div>
+      <div class="detail-info">
+        <h1>${j.title}</h1>
+        <div class="company">${j.company}</div>
+        <div class="detail-meta">
+          <span>📍 ${j.location}</span>
+          <span>🕐 ${j.type}</span>
+          <span>📅 Posted ${j.posted}</span>
+        </div>
+        <div class="detail-salary">${j.salary} <span style="font-size:0.85rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400">/month</span></div>
+        <div class="detail-actions" style="margin-top:20px">
+          <button class="btn-big" onclick="applyNow(${j.id})">Apply Now →</button>
+          <button class="btn-save" onclick="showToast('Job saved to wishlist!')">♡ Save Job</button>
+        </div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h3>About the Role</h3>
+      <p>${j.desc} We are looking for passionate individuals who want to make a real impact and grow with our team.</p>
+    </div>
+    <div class="detail-section">
+      <h3>Requirements</h3>
+      <ul>${j.req.map(r => `<li>${r}</li>`).join('')}</ul>
+    </div>
+    <div class="detail-section">
+      <h3>Skills Required</h3>
+      <div class="skill-tags">${j.tags.map(t => `<span class="skill-tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="detail-section">
+      <h3>Benefits & Perks</h3>
+      <ul>
+        <li>Competitive salary and annual bonuses</li>
+        <li>Health & wellness insurance for you and family</li>
+        <li>Remote-friendly work culture with flexible hours</li>
+        <li>Annual learning & development budget ₹50,000</li>
+        <li>ESOPs / Stock options for senior roles</li>
+      </ul>
+    </div>
+  `;
+            goPage('detail');
+        }
+
+        // ─── COMPANIES ───
+        function renderCompanies() {
+            document.getElementById('companies-grid').innerHTML = COMPANIES.map(c => `
+    <div class="company-card">
+      <div class="company-card-logo" style="background:linear-gradient(135deg,${c.grad})">${c.logo}</div>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <div class="company-meta">
+        <span>${c.industry}</span>
+        <span>👥 ${c.size}</span>
+        <span><strong style="color:var(--accent)">${c.jobs}</strong> open jobs</span>
+      </div>
+    </div>
+  `).join('');
+        }
+
+        // ─── APPLICATION FLOW ───
+        function applyNow(id) {
+            if (id) { currentJob = JOBS.find(j => j.id === id); }
+            if (currentJob) {
+                document.getElementById('apply-subtitle').textContent = `Applying for: ${currentJob.title} at ${currentJob.company}`;
+            }
+            resetApply();
+            goPage('apply');
+        }
+
+        function nextStep(step) {
+            if (step > currentStep && !validateStep(currentStep)) return;
+            document.getElementById('step-' + currentStep).classList.remove('active');
+            if (step > 4) return;
+            currentStep = step;
+            document.getElementById('step-' + currentStep).classList.add('active');
+            updateProgress();
+            if (step === 4) buildReview();
+        }
+
+        function validateStep(step) {
+            if (step === 1) {
+                const fname = document.getElementById('f-fname').value.trim();
+                const email = document.getElementById('f-email').value.trim();
+                const phone = document.getElementById('f-phone').value.trim();
+                if (!fname || !email || !phone) { showToast('Please fill required fields (*)', true); return false; }
+                if (!/\S+@\S+\.\S+/.test(email)) { showToast('Please enter a valid email', true); return false; }
+            }
+            if (step === 2) {
+                const exp = document.getElementById('f-exp').value;
+                const skills = document.getElementById('f-skills').value.trim();
+                if (!exp || !skills) { showToast('Please fill required fields (*)', true); return false; }
+            }
+            return true;
+        }
+
+        function updateProgress() {
+            const pct = [(0), (33), (66), (100)][currentStep - 1];
+            document.getElementById('progress-fill').style.width = pct + '%';
+            for (let i = 1; i <= 4; i++) {
+                const d = document.getElementById('dot-' + i);
+                d.className = 'dot';
+                if (i < currentStep) d.classList.add('done'), d.textContent = '✓';
+                else if (i === currentStep) d.classList.add('active'), d.textContent = i;
+                else d.textContent = i;
+            }
+        }
+
+        function buildReview() {
+            const vals = {
+                'Full Name': (document.getElementById('f-fname').value + ' ' + document.getElementById('f-lname').value).trim(),
+                'Email': document.getElementById('f-email').value,
+                'Phone': document.getElementById('f-phone').value,
+                'City': document.getElementById('f-city').value || '—',
+                'LinkedIn': document.getElementById('f-linkedin').value || '—',
+                'Current Role': document.getElementById('f-position').value || '—',
+                'Experience': document.getElementById('f-exp').value || '—',
+                'Education': document.getElementById('f-edu').value || '—',
+                'Expected Salary': document.getElementById('f-salary').value || '—',
+                'Skills': document.getElementById('f-skills').value || '—',
+                'Resume': document.getElementById('upload-resume').files[0]?.name || 'Not uploaded',
+            };
+            const job = currentJob ? `<div class="review-card"><h4>Position</h4><div class="review-row"><span class="review-key">Role</span><span class="review-val">${currentJob.title}</span></div><div class="review-row"><span class="review-key">Company</span><span class="review-val">${currentJob.company}</span></div></div>` : '';
+            const rows = Object.entries(vals).map(([k, v]) => `<div class="review-row"><span class="review-key">${k}</span><span class="review-val">${v}</span></div>`).join('');
+            document.getElementById('review-content').innerHTML = job + `<div class="review-card"><h4>Your Information</h4>${rows}</div>`;
+        }
+
+        function submitApplication() {
+            if (!document.getElementById('f-agree').checked) { showToast('Please agree to the terms first', true); return; }
+            document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+            document.querySelector('.progress-bar').style.display = 'none';
+            document.getElementById('apply-success').style.display = 'block';
+        }
+
+        function resetApply() {
+            currentStep = 1;
+            document.querySelectorAll('.form-step').forEach(s => { s.classList.remove('active'); s.style.display = ''; });
+            document.getElementById('step-1').classList.add('active');
+            document.querySelector('.progress-bar').style.display = '';
+            document.getElementById('apply-success').style.display = 'none';
+            document.getElementById('progress-fill').style.width = '0%';
+            for (let i = 1; i <= 4; i++) {
+                const d = document.getElementById('dot-' + i);
+                d.className = 'dot' + (i === 1 ? ' active' : '');
+                d.textContent = i;
+            }
+        }
+
+        function showFile(input, nameId) {
+            const el = document.getElementById(nameId);
+            if (input.files[0]) { el.style.display = 'block'; el.textContent = '✓ ' + input.files[0].name; }
+        }
+
+        // ─── TOAST ───
+        let toastTimer;
+        function showToast(msg, err) {
+            const t = document.getElementById('toast');
+            t.style.borderColor = err ? 'var(--error)' : 'var(--success)';
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+
+</html>
